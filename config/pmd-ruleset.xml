@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ruleset name="Feira de Vinhos - regras de partida"
+<ruleset name="Feira de Vinhos - regras do grupo"
          xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.github.io/schema/ruleset_2_0_0.xsd">
     <description>
-        Conjunto minimo de regras PMD. Os estudantes devem investigar e completar a analise.
+        Regras de partida (AvoidReassigningParameters) alargadas pelo grupo.
     </description>
+
+    <!-- Regra de partida -->
     <rule ref="category/java/bestpractices.xml/AvoidReassigningParameters"/>
+
+    <!-- Acrescentadas pelo grupo: codigo morto -->
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
+    <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>
+    <rule ref="category/java/codestyle.xml/UnnecessaryImport"/>
+
+    <!-- Acrescentadas pelo grupo: simplificacao de codigo -->
+    <rule ref="category/java/codestyle.xml/UnnecessaryLocalBeforeReturn"/>
+    <rule ref="category/java/design.xml/CollapsibleIfStatements"/>
+    <rule ref="category/java/design.xml/CyclomaticComplexity"/>
+
+    <!-- Acrescentadas pelo grupo: convencoes de nomes -->
+    <rule ref="category/java/codestyle.xml/MethodNamingConventions"/>
+    <rule ref="category/java/codestyle.xml/LocalVariableNamingConventions"/>
+    <rule ref="category/java/codestyle.xml/FieldNamingConventions"/>
 </ruleset>

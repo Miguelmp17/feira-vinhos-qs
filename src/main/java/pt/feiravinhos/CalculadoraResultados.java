@@ -5,32 +5,53 @@ import java.math.RoundingMode;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Calcula totais, saldo e percentagens a partir de uma lista de movimentos.
+ */
 public class CalculadoraResultados {
+    /**
+     * Soma os valores dos movimentos de um tipo.
+     *
+     * @param movimentos movimentos a somar (sem elementos nulos)
+     * @param tipo tipo a somar
+     * @return total dos movimentos desse tipo (zero se não existirem)
+     * @throws NullPointerException se a lista, o tipo ou algum movimento forem nulos
+     */
     public BigDecimal totalPorTipo(List<MovimentoFinanceiro> movimentos, TipoMovimento tipo) {
         Objects.requireNonNull(movimentos, "Os movimentos sao obrigatorios.");
         Objects.requireNonNull(tipo, "O tipo e obrigatorio.");
-        BigDecimal TOTAL_movimentos = BigDecimal.ZERO;
+        BigDecimal totalMovimentos = BigDecimal.ZERO;
         for (MovimentoFinanceiro movimento : movimentos) {
             Objects.requireNonNull(movimento, "Nao pode haver movimentos nulos.");
             if (movimento.getTipo() == tipo) {
-                TOTAL_movimentos = TOTAL_movimentos.add(movimento.getValor());
+                totalMovimentos = totalMovimentos.add(movimento.getValor());
             }
         }
-        return TOTAL_movimentos;
+        return totalMovimentos;
     }
 
+    /**
+     * Calcula o saldo (receitas menos despesas).
+     *
+     * @param movimentos movimentos a considerar
+     * @return o saldo, que pode ser negativo
+     * @throws NullPointerException se a lista ou algum movimento forem nulos
+     */
     public BigDecimal calcularSaldo(List<MovimentoFinanceiro> movimentos) {
         Objects.requireNonNull(movimentos, "Os movimentos sao obrigatorios.");
-        BigDecimal receitas = totalPorTipo(movimentos, TipoMovimento.RECEITA);
-        BigDecimal despesas = totalPorTipo(movimentos, TipoMovimento.DESPESA);
-        BigDecimal saldo = receitas.subtract(despesas);
-        return saldo;
+        return totalPorTipo(movimentos, TipoMovimento.RECEITA)
+                .subtract(totalPorTipo(movimentos, TipoMovimento.DESPESA));
     }
 
     /**
      * Devolve a percentagem de despesas face as receitas, com duas casas decimais.
      * Nao havendo receitas nem despesas, devolve zero. Existindo despesas sem
      * receitas, lanca IllegalStateException por falta de denominador valido.
+     *
+     * @param movimentos movimentos a considerar
+     * @return a percentagem de despesas face às receitas
+     * @throws IllegalStateException se existirem despesas mas não receitas
+     * @throws NullPointerException se a lista ou algum movimento forem nulos
      */
     public BigDecimal percentagemDespesas(List<MovimentoFinanceiro> movimentos) {
         Objects.requireNonNull(movimentos, "Os movimentos sao obrigatorios.");
@@ -42,8 +63,7 @@ public class CalculadoraResultados {
             }
             throw new IllegalStateException("Nao e possivel calcular a percentagem sem receitas.");
         }
-        BigDecimal resultado = despesas.multiply(new BigDecimal("100"))
+        return despesas.multiply(new BigDecimal("100"))
                 .divide(receitas, 2, RoundingMode.HALF_UP);
-        return resultado;
     }
 }
