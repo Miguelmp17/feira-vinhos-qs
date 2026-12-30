@@ -27,4 +27,4 @@ As regras de Checkstyle e de PMD foram alargadas pelo grupo (ver `docs/analise-e
 
 ![Execução bem-sucedida do pipeline no GitHub Actions](ci-cd-pipeline-sucesso.png)
 
-[Indicar aqui o nome da execução e o commit, visíveis na captura. A imagem deve estar em `docs/ci-cd-pipeline-sucesso.png` e mostrar o nome do workflow e o resultado "Success".]
+[Execução #2 do workflow "Qualidade de Software - CI", no commit 3f10e9d (ramo main), com resultado Success em 45 s.]
